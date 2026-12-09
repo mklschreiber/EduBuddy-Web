@@ -5,6 +5,18 @@
  * the acceptance criteria that a later edit could silently break: same section ids and order in
  * English and German, no internal codename, no placeholders, no model names, the required Google
  * links, the controller data and a consistent "last updated" date. Plain unit tests (no DOM).
+ *
+ * EDU-68 (Apple transcripts can be part of a backup): regression tests for the corrected backup
+ * facts, per language via the `notices` table. They check key phrases, not whole sentences: the
+ * outdated "transcripts are never backed up on Apple" claims are gone; `history` names the Apple
+ * platforms, Time Machine and the transfer to a new device, without the untrue "only in an end-to-end
+ * encrypted backup"; the Android item of `device-and-backups` names the transcript waiting for its
+ * summary (no "only the session history"); `device-and-backups` says a pending transcript can be
+ * part of the backup, describes the damaged database and keeps "the API key is never backed up";
+ * `history` points to `device-and-backups` by its real title; every
+ * quoted section title in these two sections is a real section title of the same notice; and
+ * `deleting` says older backups can contain transcripts. The new date is covered by the existing
+ * date test (it derives the expected strings from PRIVACY_LAST_UPDATED).
  */
 import { describe, expect, it } from 'vitest'
 
@@ -66,9 +78,53 @@ const REQUIRED_SECTION_IDS = [
 const sectionText = (notice: PrivacyNotice, id: string): string =>
   section(notice, id)!.blocks.flatMap(blockStrings).join('\n')
 
+const quotedTitles = (text: string, quote: RegExp): string[] =>
+  [...text.matchAll(quote)].map((m) => m[1]!)
+
+const listItemStartingWith = (notice: PrivacyNotice, id: string, prefix: string): string =>
+  section(notice, id)!
+    .blocks.flatMap((b) => (b.type === 'list' ? [...b.items] : []))
+    .find((item) => item.startsWith(prefix))!
+
+const sectionTitles = (notice: PrivacyNotice): string[] => notice.sections.map((s) => s.title)
+
 const notices = [
-  { lang: 'en', notice: english, apple: 'iPhone, iPad and Mac' },
-  { lang: 'de', notice: german, apple: 'iPhone, iPad und Mac' },
+  {
+    lang: 'en',
+    notice: english,
+    apple: 'iPhone, iPad and Mac',
+    quote: /“([^”]+)”/g,
+    outdatedBackupClaims: [
+      'transcript is never part of a backup',
+      'transcripts waiting for their summary are never backed up',
+      'only in an end-to-end encrypted backup',
+      'only the session history can be part',
+    ],
+    deviceTransfer: 'transfer to a new device',
+    androidPendingTranscript: 'waiting for its summary',
+    pendingTranscriptBackup: 'can be part of the backup',
+    damagedDatabase: 'database damaged',
+    keyNeverBackedUp: 'The API key is never backed up',
+    transcripts: 'transcripts',
+  },
+  {
+    lang: 'de',
+    notice: german,
+    apple: 'iPhone, iPad und Mac',
+    quote: /„([^“]+)“/g,
+    outdatedBackupClaims: [
+      'Transkript nie Teil eines Backups',
+      'Transkripte, die noch auf ihre Zusammenfassung warten, werden nie gesichert',
+      'nur in einem Ende-zu-Ende-verschlüsselten Backup',
+      'Nur der Verlauf kann Teil',
+    ],
+    deviceTransfer: 'Übertragung auf ein neues Gerät',
+    androidPendingTranscript: 'auf seine Zusammenfassung wartet',
+    pendingTranscriptBackup: 'kann Teil des Backups sein',
+    damagedDatabase: 'Datenbank beschädigt',
+    keyNeverBackedUp: 'Der API-Key wird nie gesichert',
+    transcripts: 'Transkripte',
+  },
 ] as const
 
 const OUTDATED_CRASH_REPORT_PHRASES = [
@@ -102,7 +158,9 @@ describe('privacy notices', () => {
   })
 })
 
-describe.each(notices)('privacy notice ($lang)', ({ lang, notice, apple }) => {
+describe.each(notices)('privacy notice ($lang)', (row) => {
+  const { lang, notice, apple } = row
+
   it('never names the internal codename EduBuddy', () => {
     expect(allText(notice)).not.toMatch(/edubuddy/i)
   })
@@ -173,5 +231,61 @@ describe.each(notices)('privacy notice ($lang)', ({ lang, notice, apple }) => {
 
   it.each(OUTDATED_CRASH_REPORT_PHRASES)('no longer says "%s"', (phrase) => {
     expect(allText(notice)).not.toContain(phrase)
+  })
+
+  describe('backups of transcripts (EDU-68)', () => {
+    it.each(row.outdatedBackupClaims)('no longer says "%s"', (phrase) => {
+      expect(allText(notice)).not.toContain(phrase)
+    })
+
+    it('names the Apple platforms and Time Machine in history', () => {
+      const text = sectionText(notice, 'history')
+
+      expect(text).toContain(apple)
+      expect(text).toContain('Time Machine')
+    })
+
+    it('names the transfer to a new device in history', () => {
+      expect(sectionText(notice, 'history')).toContain(row.deviceTransfer)
+    })
+
+    it('names the transcript waiting for its summary in the Android backup item', () => {
+      const androidItem = listItemStartingWith(notice, 'device-and-backups', 'Android:')
+
+      expect(androidItem).toContain(row.androidPendingTranscript)
+    })
+
+    it('says that a transcript waiting for its summary can be part of an Apple backup', () => {
+      expect(sectionText(notice, 'device-and-backups')).toContain(row.pendingTranscriptBackup)
+    })
+
+    it('describes the damaged database in device-and-backups', () => {
+      expect(sectionText(notice, 'device-and-backups')).toContain(row.damagedDatabase)
+    })
+
+    it('points from history to the device-and-backups section by its title', () => {
+      const backupsTitle = section(notice, 'device-and-backups')!.title
+
+      expect(sectionText(notice, 'history')).toContain(backupsTitle)
+    })
+
+    it('still says that the API key is never backed up on Apple', () => {
+      expect(sectionText(notice, 'device-and-backups')).toContain(row.keyNeverBackedUp)
+    })
+
+    it('says in deleting that older backups can contain transcripts', () => {
+      expect(sectionText(notice, 'deleting')).toContain(row.transcripts)
+    })
+
+    it.each(['history', 'device-and-backups'])(
+      'only quotes real section titles in %s',
+      (id) => {
+        const quoted = quotedTitles(sectionText(notice, id), row.quote)
+        const unknown = quoted.filter((title) => !sectionTitles(notice).includes(title))
+
+        expect(quoted).not.toEqual([])
+        expect(unknown).toEqual([])
+      },
+    )
   })
 })
