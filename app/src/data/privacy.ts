@@ -1,7 +1,7 @@
 import type { PrivacyLink, PrivacyNotice } from '@/types/privacy'
 
 /** Date of the current notice (ISO). Update together with both `updated` strings (EDU-45 D3). */
-export const PRIVACY_LAST_UPDATED = '2026-11-04'
+export const PRIVACY_LAST_UPDATED = '2026-12-09'
 
 export const PRIVACY_PAGE_TITLE = 'Privacy notice · Datenschutzhinweis'
 
@@ -31,7 +31,7 @@ const english: PrivacyNotice = {
   lang: 'en',
   languageName: 'English',
   title: 'Privacy notice',
-  updated: 'Last updated: 4 November 2026',
+  updated: 'Last updated: 9 December 2026',
   intro:
     'Eulino is a learning app for children: they talk with Elly, an owl and AI learning buddy. This notice explains which data the Eulino app (for Android and for iPhone, iPad and Mac) and this website use, where the data go and how you can delete them. It is written for parents: “you” means the parent who sets up Eulino.',
   sections: [
@@ -131,7 +131,7 @@ const english: PrivacyNotice = {
           items: [
             'Once a session has moved past its first step, the app saves on your device: start time, duration, topic, language and, after the session, a title and up to 10 main points.',
             'To create the title and the points, the app keeps the text of the conversation (transcript) on your device for a short time and sends it once to the Gemini API (Google). Then the text is deleted – usually a few seconds after the session, at the latest after 7 days or 5 failed attempts.',
-            'On iPhone, iPad and Mac, the transcript is never part of a backup. On Android, it can be part of a backup that happens to run during this short time.',
+            'If a backup or a transfer to a new device happens to run during this short time, the transcript can be part of it. On Android, a cloud backup is only made if it can be encrypted end to end; on iPhone, iPad and Mac, this can be your iCloud backup, a backup on your computer or Time Machine. On iPhone, iPad and Mac, a transcript can stay longer in the rare case that the app finds its database damaged (see “What stays on your device, and backups”).',
             'The history is shown only in the app. It contains no audio.',
           ],
         },
@@ -192,8 +192,8 @@ const english: PrivacyNotice = {
           type: 'list',
           items: [
             'On your device: the session history, the API key (encrypted), whether the introduction is finished, and the settings for the sessions.',
-            'Android: only the session history can be part of your Android backup or of a transfer to a new device. A cloud backup is only made if Android can encrypt it end to end (screen lock set). The API key and the settings are never backed up.',
-            'iPhone, iPad and Mac: the session history and the settings can be part of your iCloud backup, of a backup on your computer or with Time Machine, and of a transfer to a new device. The API key and transcripts waiting for their summary are never backed up.',
+            'Android: the session history and a transcript that is still waiting for its summary can be part of your Android backup or of a transfer to a new device. A cloud backup is only made if Android can encrypt it end to end (screen lock set). The API key and the settings are never backed up.',
+            'iPhone, iPad and Mac: the session history and the settings can be part of your iCloud backup, of a backup on your computer or with Time Machine, and of a transfer to a new device. The API key is never backed up. A transcript that is still waiting for its summary can be part of the backup. If the app finds its database damaged, it keeps the damaged file on the device for recovery: transcripts still waiting in it get no summary and are not deleted. They stay on the device until you delete the app (on a Mac, also its folder, see “Deleting your data”), and in every backup that contains them for as long as you keep it.',
             'Eulino has no cloud sync of its own. If you export or share a lesson plan, the file goes only where you choose; it contains only the lesson steps.',
           ],
         },
@@ -210,7 +210,7 @@ const english: PrivacyNotice = {
             'Android: Settings → Apps → Eulino → Storage → Clear storage (the names can differ on your device), or uninstall the app. This deletes the history, the API key and the settings.',
             'iPhone and iPad: delete the app. This deletes the history and the settings; the API key can stay in the Keychain (see “Your Gemini API key”).',
             'Mac: moving the app to the Trash does not delete its data. They stay in your user library under Library → Containers → Eulino; delete that folder as well.',
-            'Backups: in the backup settings of your Google account (Android), of iCloud or of your computer (Apple). Older backups can still contain the history.',
+            'Backups: in the backup settings of your Google account (Android), of iCloud or of your computer (Apple). Older backups can still contain the history and transcripts that were waiting for their summary.',
             'Data at Google under your key: in Google AI Studio or your Google Cloud project. There you can also delete the key at any time. Google’s terms apply.',
             'Crash reports are deleted automatically after 90 days.',
           ],
@@ -313,7 +313,7 @@ const german: PrivacyNotice = {
   lang: 'de',
   languageName: 'Deutsch',
   title: 'Datenschutzhinweis',
-  updated: 'Stand: 4. November 2026',
+  updated: 'Stand: 9. Dezember 2026',
   intro:
     'Eulino ist eine Lern-App für Kinder: Kinder sprechen darin mit Elly, einer Eule und KI-Lernbegleiterin. Dieser Hinweis erklärt, welche Daten die Eulino-App (für Android sowie für iPhone, iPad und Mac) und diese Website nutzen, wohin die Daten gehen und wie du sie löschen kannst. Er richtet sich an Eltern: „du“ ist das Elternteil, das Eulino einrichtet.',
   sections: [
@@ -413,7 +413,7 @@ const german: PrivacyNotice = {
           items: [
             'Sobald eine Session über ihren ersten Schritt hinaus ist, speichert die App auf deinem Gerät: Startzeit, Dauer, Thema, Sprache und nach der Session einen Titel und bis zu 10 wichtige Punkte.',
             'Für Titel und Punkte bewahrt die App den Text des Gesprächs (Transkript) kurz auf deinem Gerät auf und schickt ihn einmal an die Gemini API (Google). Danach wird der Text gelöscht – meist wenige Sekunden nach der Session, spätestens nach 7 Tagen oder 5 fehlgeschlagenen Versuchen.',
-            'Auf iPhone, iPad und Mac ist das Transkript nie Teil eines Backups. Unter Android kann es Teil eines Backups sein, das zufällig in dieser kurzen Zeit läuft.',
+            'Läuft in dieser kurzen Zeit zufällig ein Backup oder eine Übertragung auf ein neues Gerät, kann das Transkript Teil davon sein. Unter Android gibt es ein Cloud-Backup nur, wenn es Ende-zu-Ende verschlüsselt werden kann; auf iPhone, iPad und Mac kann das dein iCloud-Backup, ein Backup auf deinem Computer oder Time Machine sein. Auf iPhone, iPad und Mac kann ein Transkript im seltenen Fall, dass die App ihre Datenbank beschädigt vorfindet, länger bleiben (siehe „Was auf deinem Gerät bleibt, und Backups“).',
             'Der Verlauf wird nur in der App angezeigt. Er enthält keine Audiodaten.',
           ],
         },
@@ -474,8 +474,8 @@ const german: PrivacyNotice = {
           type: 'list',
           items: [
             'Auf deinem Gerät: der Verlauf, der API-Key (verschlüsselt), ob die Einführung abgeschlossen ist, und die Einstellungen für die Sessions.',
-            'Android: Nur der Verlauf kann Teil deines Android-Backups oder einer Übertragung auf ein neues Gerät sein. Ein Cloud-Backup gibt es nur, wenn Android es Ende-zu-Ende verschlüsseln kann (Displaysperre eingerichtet). Der API-Key und die Einstellungen werden nie gesichert.',
-            'iPhone, iPad und Mac: Der Verlauf und die Einstellungen können Teil deines iCloud-Backups, eines Backups auf deinem Computer oder mit Time Machine und einer Übertragung auf ein neues Gerät sein. Der API-Key und Transkripte, die noch auf ihre Zusammenfassung warten, werden nie gesichert.',
+            'Android: Der Verlauf und ein Transkript, das noch auf seine Zusammenfassung wartet, können Teil deines Android-Backups oder einer Übertragung auf ein neues Gerät sein. Ein Cloud-Backup gibt es nur, wenn Android es Ende-zu-Ende verschlüsseln kann (Displaysperre eingerichtet). Der API-Key und die Einstellungen werden nie gesichert.',
+            'iPhone, iPad und Mac: Der Verlauf und die Einstellungen können Teil deines iCloud-Backups, eines Backups auf deinem Computer oder mit Time Machine und einer Übertragung auf ein neues Gerät sein. Der API-Key wird nie gesichert. Ein Transkript, das noch auf seine Zusammenfassung wartet, kann Teil des Backups sein. Findet die App ihre Datenbank beschädigt, behält sie die beschädigte Datei zur Wiederherstellung auf dem Gerät: Transkripte, die darin noch warten, bekommen keine Zusammenfassung und werden nicht gelöscht. Sie bleiben auf dem Gerät, bis du die App löschst (auf dem Mac auch ihren Ordner, siehe „Deine Daten löschen“), und in jedem Backup, das sie enthält, solange du es aufbewahrst.',
             'Eulino hat keine eigene Cloud-Synchronisierung. Wenn du einen Lernplan exportierst oder teilst, geht die Datei nur dorthin, wo du es auswählst; sie enthält nur die Schritte des Lernplans.',
           ],
         },
@@ -492,7 +492,7 @@ const german: PrivacyNotice = {
             'Android: Einstellungen → Apps → Eulino → Speicher → Speicher löschen (die Namen können auf deinem Gerät anders sein), oder die App deinstallieren. Damit werden der Verlauf, der API-Key und die Einstellungen gelöscht.',
             'iPhone und iPad: die App löschen. Damit werden der Verlauf und die Einstellungen gelöscht; der API-Key kann im Schlüsselbund bleiben (siehe „Dein Gemini API-Key“).',
             'Mac: Wenn du die App in den Papierkorb legst, werden ihre Daten nicht gelöscht. Sie bleiben in deiner Benutzer-Library unter Library → Containers → Eulino; lösche auch diesen Ordner.',
-            'Backups: in den Backup-Einstellungen deines Google-Kontos (Android), von iCloud oder deines Computers (Apple). Ältere Backups können den Verlauf noch enthalten.',
+            'Backups: in den Backup-Einstellungen deines Google-Kontos (Android), von iCloud oder deines Computers (Apple). Ältere Backups können noch den Verlauf und Transkripte enthalten, die auf ihre Zusammenfassung gewartet haben.',
             'Daten bei Google zu deinem Schlüssel: in Google AI Studio oder deinem Google-Cloud-Projekt. Dort kannst du den Schlüssel auch jederzeit löschen. Es gelten Googles Bedingungen.',
             'Absturzberichte werden nach 90 Tagen automatisch gelöscht.',
           ],

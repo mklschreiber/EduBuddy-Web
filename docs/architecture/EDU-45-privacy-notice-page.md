@@ -453,6 +453,10 @@ export interface PrivacyNotice {
 
 Copy it as is (Prettier may re-wrap lines; the strings must stay identical).
 
+> **Changed later:** [EDU-68](EDU-68-privacy-apple-transcript-backups.md) (2026-12-09) replaced
+> the date and four list items per language (`history` item 3, `device-and-backups` items 2 and
+> 3, `deleting` item 5); the texts there win over the copy below.
+
 ```ts
 import type { PrivacyLink, PrivacyNotice } from '@/types/privacy'
 
