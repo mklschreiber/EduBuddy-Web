@@ -1,7 +1,8 @@
 import type { PrivacyLink, PrivacyNotice } from '@/types/privacy'
+import { CONTACT_EMAIL } from './content'
 
 /** Date of the current notice (ISO). Update together with both `updated` strings (EDU-45 D3). */
-export const PRIVACY_LAST_UPDATED = '2026-12-09'
+export const PRIVACY_LAST_UPDATED = '2026-12-15'
 
 export const PRIVACY_PAGE_TITLE = 'Privacy notice · Datenschutzhinweis'
 
@@ -11,7 +12,7 @@ export const CONTROLLER = {
   city: '89340 Leipheim',
   phone: '+49 (0) 162 4337334',
   phoneHref: 'tel:+491624337334',
-  email: 'info@michaelschreiber.net',
+  email: CONTACT_EMAIL,
 } as const
 
 export const PRIVACY_LINKS = {
@@ -31,7 +32,7 @@ const english: PrivacyNotice = {
   lang: 'en',
   languageName: 'English',
   title: 'Privacy notice',
-  updated: 'Last updated: 9 December 2026',
+  updated: 'Last updated: 15 December 2026',
   intro:
     'Eulino is a learning app for children: they talk with Elly, an owl and AI learning buddy. This notice explains which data the Eulino app (for Android and for iPhone, iPad and Mac) and this website use, where the data go and how you can delete them. It is written for parents: “you” means the parent who sets up Eulino.',
   sections: [
@@ -240,7 +241,8 @@ const english: PrivacyNotice = {
           type: 'list',
           items: [
             'This website (www.eulino.app) is hosted on GitHub Pages, a service of GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA. When you open a page, GitHub processes technical access data in server log files, in particular your IP address, the date and time of access and information about your browser, to deliver the page and keep it secure.',
-            'The website uses no cookies, no analytics, no tracking and no web fonts, loads nothing from other servers and has no forms.',
+            'The website uses no cookies, no analytics and no tracking, loads nothing from other servers and has no forms. Its fonts (Lexend and Noto Sans) are delivered by this website itself.',
+            'If you choose a language or switch between light and dark mode, the website stores this choice in your browser’s local storage (eulino.lang, eulino.theme), so that it stays the same on your next visit. The choice never leaves your browser; you can delete it in your browser settings. This storage is strictly necessary for the function you asked for (Section 25(2) no. 2 TDDDG), so no consent is needed.',
             'GitHub may process the data in the USA. GitHub participates in the EU-U.S. Data Privacy Framework.',
           ],
         },
@@ -313,7 +315,7 @@ const german: PrivacyNotice = {
   lang: 'de',
   languageName: 'Deutsch',
   title: 'Datenschutzhinweis',
-  updated: 'Stand: 9. Dezember 2026',
+  updated: 'Stand: 15. Dezember 2026',
   intro:
     'Eulino ist eine Lern-App für Kinder: Kinder sprechen darin mit Elly, einer Eule und KI-Lernbegleiterin. Dieser Hinweis erklärt, welche Daten die Eulino-App (für Android sowie für iPhone, iPad und Mac) und diese Website nutzen, wohin die Daten gehen und wie du sie löschen kannst. Er richtet sich an Eltern: „du“ ist das Elternteil, das Eulino einrichtet.',
   sections: [
@@ -522,7 +524,8 @@ const german: PrivacyNotice = {
           type: 'list',
           items: [
             'Diese Website (www.eulino.app) wird bei GitHub Pages gehostet, einem Dienst der GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA. Wenn du eine Seite aufrufst, verarbeitet GitHub technische Zugriffsdaten in Server-Logdateien, insbesondere deine IP-Adresse, Datum und Uhrzeit des Zugriffs und Angaben zu deinem Browser, um die Seite auszuliefern und sicher zu betreiben.',
-            'Die Website verwendet keine Cookies, keine Analyse, kein Tracking und keine Web-Fonts, lädt nichts von anderen Servern und hat keine Formulare.',
+            'Die Website verwendet keine Cookies, keine Analyse und kein Tracking, lädt nichts von anderen Servern und hat keine Formulare. Ihre Schriftarten (Lexend und Noto Sans) liefert sie selbst aus.',
+            'Wenn du eine Sprache wählst oder zwischen hellem und dunklem Modus wechselst, speichert die Website diese Wahl im lokalen Speicher deines Browsers (eulino.lang, eulino.theme), damit sie beim nächsten Besuch gleich bleibt. Die Wahl verlässt deinen Browser nie; du kannst sie in den Einstellungen deines Browsers löschen. Diese Speicherung ist für die von dir gewünschte Funktion unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG), deshalb ist keine Einwilligung nötig.',
             'GitHub kann die Daten in den USA verarbeiten. GitHub nimmt am EU-U.S. Data Privacy Framework teil.',
           ],
         },

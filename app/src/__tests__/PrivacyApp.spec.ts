@@ -3,11 +3,27 @@
  * wiring of the page: one h1, header/main/footer, the language links pointing at the article
  * anchors with matching hreflang/lang, both articles in order, unique heading ids (anchors work)
  * and alt attributes on images. Layout and responsiveness are manual browser checks.
+ *
+ * EDU-81 (concept D4/D9): the page uses the shared header in its `page` variant (brand link home
+ * and theme switch, no language toggle, because both articles are always shown) and the shared
+ * footer, whose labels follow the stored or detected language; both articles stay.
  */
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 
 import PrivacyApp from '../PrivacyApp.vue'
+import { setLocale } from '../composables/useLocale'
+import { siteCopy } from '../data/site'
+import { installMemoryStorage } from './storageTestUtils'
+
+beforeEach(() => {
+  installMemoryStorage()
+  setLocale('en')
+})
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+})
 
 describe('PrivacyApp', () => {
   it('renders exactly one h1 with the bilingual page title', () => {
@@ -57,5 +73,22 @@ describe('PrivacyApp', () => {
     const images = mount(PrivacyApp).findAll('img')
 
     expect(images.map((img) => img.attributes('alt'))).not.toContain(undefined)
+  })
+
+  it('shows the theme switch and a home link, but no language toggle', () => {
+    const header = mount(PrivacyApp).get('header')
+
+    expect(header.find('button[role="switch"]').exists()).toBe(true)
+    expect(header.find('a.brand').attributes('href')).toBe('/')
+    expect(header.find('button.lang').exists()).toBe(false)
+  })
+
+  it.each(['de', 'en'] as const)('labels the footer in %s and keeps both articles', (locale) => {
+    setLocale(locale)
+
+    const wrapper = mount(PrivacyApp)
+
+    expect(wrapper.get('footer nav').attributes('aria-label')).toBe(siteCopy[locale].footer.label)
+    expect(wrapper.findAll('article')).toHaveLength(2)
   })
 })

@@ -1,62 +1,91 @@
 <script setup lang="ts">
-import { DEVELOPER_NAME, DEVELOPER_URL, IMPRINT_URL, PRIVACY_URL } from '@/data/content'
+import { computed } from 'vue'
+import { CONTACT_URL, DEVELOPER_URL, IMPRINT_URL, PRIVACY_URL } from '@/data/content'
+import { siteCopy } from '@/data/site'
+import { useLocale } from '@/composables/useLocale'
 import AppLogo from './AppLogo.vue'
+
+const { locale } = useLocale()
+const copy = computed(() => siteCopy[locale.value].footer)
 
 const year = new Date().getFullYear()
 </script>
 
 <template>
   <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <div class="site-footer__brand">
-        <AppLogo :size="28" />
-        <p>© {{ year }} {{ DEVELOPER_NAME }}</p>
+    <div class="wrap">
+      <div class="foot glass">
+        <div class="foot-in">
+          <div class="foot-brand">
+            <AppLogo />
+            <p class="t-bm">{{ copy.tagline }}</p>
+          </div>
+          <nav class="foot-links" :aria-label="copy.label">
+            <a :href="IMPRINT_URL" target="_blank" rel="noopener noreferrer">{{ copy.imprint }}</a>
+            <a :href="PRIVACY_URL">{{ copy.privacy }}</a>
+            <a :href="CONTACT_URL">{{ copy.contact }}</a>
+          </nav>
+        </div>
+        <p class="t-lm foot-copy">
+          <a :href="DEVELOPER_URL" target="_blank" rel="noopener noreferrer"
+            >© {{ year }} michael<b>schreiber.</b>net</a
+          >
+        </p>
       </div>
-      <nav class="site-footer__links" aria-label="Footer">
-        <a :href="PRIVACY_URL">Privacy</a>
-        <a :href="IMPRINT_URL" target="_blank" rel="noopener noreferrer">Imprint</a>
-        <a :href="DEVELOPER_URL" target="_blank" rel="noopener noreferrer">Developer</a>
-      </nav>
     </div>
   </footer>
 </template>
 
 <style scoped>
 .site-footer {
-  padding-block: 32px;
-  border-top: 1px solid var(--color-border);
-  color: var(--color-text-subtle);
-  font-size: 0.9375rem;
+  position: relative;
+  z-index: 1;
+  padding: 56px 0 72px;
+  color: var(--on-surface);
 }
 
-.site-footer__inner {
+.foot {
+  padding: 28px 32px;
+  border-radius: var(--radius-28);
+}
+
+.foot-in {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
   gap: 24px;
 }
 
-.site-footer__brand {
+.foot-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.foot-links {
   display: flex;
   flex-wrap: wrap;
+  gap: 4px;
+}
+
+.foot-links a {
+  display: flex;
   align-items: center;
-  gap: 8px 20px;
-  color: var(--color-text-muted);
+  height: 48px;
+  padding: 0 16px;
+  border-radius: var(--radius-full);
+  color: var(--on-surface);
+  font: 500 14px/20px var(--font-plain);
+  letter-spacing: 0.1px;
 }
 
-.site-footer__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
+.foot-copy {
+  margin-top: 16px;
 }
 
-.site-footer__links a {
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.site-footer__links a:hover {
-  color: var(--color-text);
+@media (max-width: 599px) {
+  .foot {
+    padding: 24px;
+  }
 }
 </style>

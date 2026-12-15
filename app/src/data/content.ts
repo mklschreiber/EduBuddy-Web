@@ -1,4 +1,5 @@
-import type { Highlight } from '@/types/content'
+import type { Locale, Theme } from '@/types/i18n'
+import type { ScreenId } from '@/types/landing'
 
 export const APP_NAME = 'Eulino'
 export const MASCOT_NAME = 'Elly'
@@ -9,28 +10,14 @@ export const IMPRINT_URL = 'https://www.michaelschreiber.net/#/imprint'
 /** The privacy notice page (EDU-45); `/privacy` redirects here on GitHub Pages. */
 export const PRIVACY_URL = `${import.meta.env.BASE_URL}privacy/`
 
-export const hero = {
-  eyebrow: 'Coming soon',
-  title: 'Learning is more fun',
-  titleHighlight: 'with a buddy',
-  lead: 'Eulino is a voice-based learning companion for children. Elly the owl listens, explains and asks questions – a real conversation, without typing.',
-  status: 'We are putting the finishing touches on the app.',
-} as const
+export const CONTACT_EMAIL = 'info@michaelschreiber.net'
+export const CONTACT_URL = `mailto:${CONTACT_EMAIL}`
 
-export const highlights: readonly Highlight[] = [
-  {
-    id: 'talk',
-    title: 'Talk instead of type',
-    text: 'Children simply ask their questions out loud.',
-  },
-  {
-    id: 'lessons',
-    title: 'Guided lessons',
-    text: 'Elly tells exciting facts on a topic and answers every question.',
-  },
-  {
-    id: 'privacy',
-    title: 'Listens only on request',
-    text: 'The microphone is only used during a session.',
-  },
-]
+/** Eulino's App Store product page (Apple ID 6843583268, user decision EDU-81 O1). */
+export const APP_STORE_URL = 'https://apps.apple.com/app/id6843583268'
+
+export const screenUrl = (id: ScreenId, theme: Theme): string =>
+  `${import.meta.env.BASE_URL}screens/${id}-${theme}.webp`
+
+export const appStoreBadgeUrl = (locale: Locale): string =>
+  `${import.meta.env.BASE_URL}badges/app-store-${locale}.svg`

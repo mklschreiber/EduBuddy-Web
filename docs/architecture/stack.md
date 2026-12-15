@@ -1,9 +1,9 @@
 ---
 type: Architecture Reference
 title: Technology Stack and Tooling
-description: Verified baseline for the Vue 3, TypeScript, and Vite coming-soon page in app/.
+description: Verified baseline for the Vue 3, TypeScript, and Vite landing page in app/.
 tags: [stack, vue, typescript, vite, web]
-timestamp: 2026-11-04T12:00:00+01:00
+timestamp: 2026-12-15T12:00:00+01:00
 status: current
 ---
 
@@ -17,21 +17,33 @@ status: current
 - Vite's base URL is `VITE_BASE_URL` when set, otherwise `/`. Asset URLs in
   components are built from `import.meta.env.BASE_URL`.
 - Two HTML entries (Vite multi-page build, `build.rollupOptions.input` in
-  `vite.config.ts`): `index.html` (coming-soon page, `src/main.ts` → `App.vue`) and
+  `vite.config.ts`): `index.html` (landing page, `src/main.ts` → `App.vue`) and
   `privacy/index.html` (privacy notice, `src/privacy-main.ts` → `PrivacyApp.vue`), built to
   `dist/index.html` and `dist/privacy/index.html`. GitHub Pages serves `/privacy` as a 301 to
   `/privacy/` ([EDU-45](EDU-45-privacy-notice-page.md)). New pages follow the same pattern; there
   is no router.
-- Title, description and Open Graph tags are static in each entry HTML file.
+- Title, description and Open Graph tags are static in each entry HTML file; `index.html` is
+  German (`lang="de"`) and the landing page switches `lang`, title and description at runtime
+  ([EDU-81](EDU-81-landing-page-v2.md) D4, D10).
 
 ## Client Libraries
 
-Vue is the only runtime dependency. There is no router, state library, i18n
-library, or UI component library. The coming-soon page is English-only and its
-copy lives in `src/data/content.ts`; the privacy notice is bilingual (English and
-German on one page) and its copy lives in `src/data/privacy.ts`. No web fonts,
-analytics, cookies, forms or external resources. Add libraries only through an
-approved concept and record them here.
+Runtime dependencies: Vue, `@fontsource/lexend` and `@fontsource/noto-sans` (`^5.3.1`, OFL 1.1;
+latin subset, weights 400 and 500, imported in `src/assets/styles/fonts.css`; the woff2 files
+are bundled into `dist/assets/`, nothing is loaded from Google — [EDU-81](EDU-81-landing-page-v2.md)
+D12). There is no router, state library, i18n library, or UI component library.
+
+- **Languages:** the landing page is German and English with a client-side toggle; copy in
+  `src/data/landing.ts` and `src/data/site.ts` (header/footer, both pages), state in
+  `src/composables/useLocale.ts`. The privacy notice shows both languages on one page
+  (`src/data/privacy.ts`). Language-independent constants and asset URLs: `src/data/content.ts`.
+- **Theme:** light and dark design tokens in `src/assets/styles/main.css` (`:root`,
+  `:root[data-theme='dark']`), state in `src/composables/useTheme.ts` (initial: stored choice,
+  else `prefers-color-scheme`).
+- **Browser storage:** only `localStorage` keys `eulino.theme` and `eulino.lang`, written when
+  the user toggles; described in the privacy notice (`website` section).
+- No analytics, cookies, forms or external resources. Add libraries only through an
+  approved concept and record them here.
 
 ## Privacy Notice
 
@@ -49,23 +61,31 @@ approved concept and record them here.
 - Crash reports are described for all platforms. Firebase Crashlytics in the
   Apple app is planned (EDU-45 D11, Apple story EDU-46); EDU-46 must
   verify the crash-report texts of the notice when it ships.
-- Exception to the platform-neutral copy: the privacy page names platforms and
-  stores where the data flows differ.
+- The privacy page names platforms and stores where the data flows differ; since EDU-81
+  the home page names the App Store, Google Play ("coming soon") and the Apple devices too
+  (profile `docs/ai-project.md`).
 
 ## Brand Assets
 
 - `public/favicon.svg` — the Eulino app icon (radial teal gradient plus
   Elly's head), built from the adaptive-icon layers in the app repository
   (`EduBuddy/docs/design/EDU-24-1/`), cropped to the safe zone.
-- `public/elly.svg` — Elly's head without background, for the hero.
-- Colors follow the app's teal palette (`#1c8f90` → `#00575a`, light
-  `#9cf1f1`) with Elly's beak orange (`#ffb347`) as accent.
+- `public/elly.svg` — Elly's head without background (not shown on the page since EDU-81).
+- `public/screens/{start,lesson,lesson-picture}-{light,dark}.webp` — placeholder app
+  screenshots rendered from design EDU-81-1 (580 × 1256; production in
+  [EDU-81](EDU-81-landing-page-v2.md) "Asset Production").
+- `public/badges/app-store-{de,en}.svg` — Apple's official black App Store badges, unmodified
+  ([EDU-81](EDU-81-landing-page-v2.md) D7).
+- Colors and type follow the design-system tokens of design EDU-81-1
+  (`docs/design/EDU-81-1/ds/edubuddy/tokens.json`), light and dark.
 
 ## Source Layout
 
 Within `app/src`:
 
-- `assets/styles` for CSS variables and global styles;
+- `assets/styles` for CSS variables, global styles and the font imports;
+- `composables` for shared state (`useTheme`, `useLocale`);
+- `utils` for small helpers (`preferences.ts`, localStorage access);
 - `components` for Vue components;
 - `data` for typed page content;
 - `types` for TypeScript interfaces; and

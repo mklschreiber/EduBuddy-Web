@@ -106,6 +106,9 @@ const notices = [
     damagedDatabase: 'database damaged',
     keyNeverBackedUp: 'The API key is never backed up',
     transcripts: 'transcripts',
+    noWebFonts: 'no web fonts',
+    ownFonts: 'delivered by this website itself',
+    localStorage: 'local storage',
   },
   {
     lang: 'de',
@@ -124,6 +127,9 @@ const notices = [
     damagedDatabase: 'Datenbank beschädigt',
     keyNeverBackedUp: 'Der API-Key wird nie gesichert',
     transcripts: 'Transkripte',
+    noWebFonts: 'keine Web-Fonts',
+    ownFonts: 'liefert sie selbst aus',
+    localStorage: 'lokalen Speicher',
   },
 ] as const
 
@@ -287,5 +293,23 @@ describe.each(notices)('privacy notice ($lang)', (row) => {
         expect(unknown).toEqual([])
       },
     )
+  })
+
+  describe('website section (EDU-81)', () => {
+    it('no longer says that the website uses no web fonts', () => {
+      expect(sectionText(notice, 'website')).not.toContain(row.noWebFonts)
+    })
+
+    it('says that the website delivers its fonts itself', () => {
+      expect(sectionText(notice, 'website')).toContain(row.ownFonts)
+    })
+
+    it('names the local storage with both keys', () => {
+      const text = sectionText(notice, 'website')
+
+      expect(text).toContain(row.localStorage)
+      expect(text).toContain('eulino.lang')
+      expect(text).toContain('eulino.theme')
+    })
   })
 })
