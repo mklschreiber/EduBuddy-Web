@@ -53,26 +53,30 @@ const isExternal = (href: string): boolean => href.startsWith('https://')
 <style scoped>
 .privacy-notice {
   margin-top: 48px;
-  color: var(--color-text-muted);
-  scroll-margin-top: 24px;
+  color: var(--on-surface-variant);
+  scroll-margin-top: 88px;
 }
 
 .privacy-notice + .privacy-notice {
   margin-top: 72px;
   padding-top: 48px;
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--outline-variant);
 }
 
 .privacy-notice h2 {
-  color: var(--color-text);
+  color: var(--on-surface);
+  font-family: var(--font-brand);
+  font-weight: 400;
   font-size: clamp(1.5rem, 3.5vw, 2rem);
 }
 
 .privacy-notice h3 {
   margin-top: 40px;
-  color: var(--color-text);
+  color: var(--on-surface);
+  font-family: var(--font-brand);
+  font-weight: 500;
   font-size: 1.25rem;
-  scroll-margin-top: 24px;
+  scroll-margin-top: 88px;
 }
 
 .privacy-notice p,
@@ -98,22 +102,22 @@ const isExternal = (href: string): boolean => href.startsWith('https://')
 }
 
 .privacy-notice a {
-  color: var(--color-brand-light);
+  color: var(--primary);
   text-decoration: underline;
   overflow-wrap: anywhere;
 }
 
 .privacy-notice__updated {
-  color: var(--color-text-subtle);
+  color: var(--on-surface-variant);
   font-size: 0.9375rem;
 }
 
 .privacy-notice__section--in-short {
   margin-top: 32px;
   padding: 24px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
+  border: 1px solid var(--outline-variant);
+  border-radius: 24px;
+  background: var(--surface-container-low);
 }
 
 .privacy-notice__section--in-short h3 {

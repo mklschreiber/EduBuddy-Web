@@ -6,10 +6,10 @@ import { PRIVACY_PAGE_TITLE, privacyNotices } from './data/privacy'
 </script>
 
 <template>
-  <SiteHeader />
+  <SiteHeader variant="page" />
   <main class="privacy">
-    <div class="container privacy__inner">
-      <h1>{{ PRIVACY_PAGE_TITLE }}</h1>
+    <div class="wrap privacy__inner">
+      <h1 class="t-display">{{ PRIVACY_PAGE_TITLE }}</h1>
       <nav class="privacy__languages" aria-label="Language / Sprache">
         <a
           v-for="n in privacyNotices"
@@ -27,10 +27,14 @@ import { PRIVACY_PAGE_TITLE, privacyNotices } from './data/privacy'
 </template>
 
 <style scoped>
+:global(body) {
+  background: var(--surface);
+}
+
 .privacy {
   flex: 1;
-  padding-top: clamp(112px, 13vw, 160px);
-  padding-bottom: clamp(56px, 8vw, 96px);
+  padding-top: clamp(32px, 6vw, 64px);
+  padding-bottom: clamp(24px, 4vw, 40px);
 }
 
 .privacy__inner {
@@ -38,9 +42,9 @@ import { PRIVACY_PAGE_TITLE, privacyNotices } from './data/privacy'
 }
 
 .privacy h1 {
-  color: var(--color-text);
-  font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: 800;
+  color: var(--on-surface);
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .privacy__languages {
@@ -52,16 +56,16 @@ import { PRIVACY_PAGE_TITLE, privacyNotices } from './data/privacy'
 
 .privacy__languages a {
   padding: 6px 16px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-text);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-full);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
   font-size: 0.9375rem;
   font-weight: 500;
   text-decoration: none;
 }
 
 .privacy__languages a:hover {
-  background: var(--color-surface-hover);
+  background: var(--surface-container);
 }
 </style>

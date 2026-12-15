@@ -5,8 +5,8 @@
 
 ## Project
 
-Eulino Landing Page — coming-soon page for the app Eulino (voice-based learning
-companion for children with the owl Elly). Vue 3, TypeScript, Vite website; application in
+Eulino Landing Page — bilingual (German/English) landing page for the app Eulino (voice-based
+learning companion for children with the owl Elly), plus the privacy notice. Vue 3, TypeScript, Vite website; application in
 `app/`; deployed to GitHub Pages from `app/dist` by `deploy.yml` on push to `main`
 (custom domain `https://www.eulino.app/`, DNS at Cloudflare, `VITE_BASE_URL` is `/`).
 
@@ -16,9 +16,12 @@ companion for children with the owl Elly). Vue 3, TypeScript, Vite website; appl
 - **Naming:** "Eulino" is the marketing name and the only app name shown on the page.
   "EduBuddy" is the internal codename (app repository, package, Jira project `EDU`, this
   repository's name) and must not appear in page copy. The owl is still called Elly.
-- **Platforms:** the app is planned for Android and iOS; page copy says "app" and names no
-  single platform or store. Exception: the privacy notice (`/privacy`, EDU-45) names platforms
-  and stores where data flows differ.
+- **Platforms:** Eulino is offered in the App Store for iPhone and iPad (no Mac version in the
+  store); the Android version follows soon. Since EDU-81 the home page may name platforms and stores: the official
+  App Store badge (localized, unmodified, linked to `APP_STORE_URL`), Google Play only as "coming
+  soon" until a listing exists. Store and availability statements must match the actual release
+  status confirmed by the user. The privacy notice (`/privacy`, EDU-45) names platforms and
+  stores where data flows differ.
 - Brand assets come from the app repository (`EduBuddy`, `docs/design/EDU-24-1/`): the app
   icon layers are the source of `app/public/favicon.svg` and `app/public/elly.svg`.
 
@@ -101,7 +104,10 @@ awk -F'"' '/^  "version":/{print $4; exit}'
 ## Important Files
 
 - `app/package.json` — scripts, dependencies and the version
-- `app/src/data/content.ts` — copy of the home page and the shared header/footer
+- `app/src/data/content.ts` — language-independent constants (URLs incl. `APP_STORE_URL`) and
+  asset URL helpers
+- `app/src/data/landing.ts` — home page copy (German and English)
+- `app/src/data/site.ts` — header, menu and footer copy (German and English), both pages
 - `app/src/data/privacy.ts` — privacy notice copy (English and German)
 - `app/index.html` — title, description and Open Graph tags of the home page
 - `app/privacy/index.html` — title, description and Open Graph tags of the privacy page

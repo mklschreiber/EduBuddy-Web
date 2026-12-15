@@ -1,0 +1,90 @@
+{
+  "artboards": [
+    {
+      "file": "Landing.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 5800,
+      "title": "Landing-Page · Desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Landing-Mobile.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 8000,
+      "title": "Landing-Page · Mobil",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Screen-Start.dc.html",
+      "x": 1990,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "App · Start",
+      "is_interactive": true
+    },
+    {
+      "file": "Screen-Zuhoeren.dc.html",
+      "x": 2460,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "App · Lerneinheit",
+      "is_interactive": true
+    },
+    {
+      "file": "Screen-Bild.dc.html",
+      "x": 2930,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "App · Lerneinheit mit Bild",
+      "is_interactive": true
+    },
+    {
+      "file": "Screen-Frage.dc.html",
+      "x": 3400,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "App · Schnelle Frage",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "t",
+      "x": 0,
+      "y": -260,
+      "w": 240,
+      "maxW": 3790,
+      "text": "Eulino · Landing-Page (Desktop, Mobil, App-Screens)",
+      "kind": "title1"
+    },
+    {
+      "id": "n1",
+      "x": 1990,
+      "y": 920,
+      "w": 440,
+      "text": "App-Screens\nDie vier Screens stammen aus EduBuddy V2 und laufen live in den Smartphone-Rahmen der Landing-Page. Ändert sich ein Screen hier, ändert er sich auch dort.",
+      "fill": "teal"
+    },
+    {
+      "id": "n2",
+      "x": 1990,
+      "y": 1160,
+      "w": 440,
+      "text": "Platzhalter\nTermin, Altersspanne, Preis, Datenschutz-Text und Anbieter sind als graue Marker eingesetzt. Das Anmeldeformular zeigt nur die Bestätigung, ein Backend ist noch nicht angebunden.",
+      "fill": "orange"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { APP_NAME } from '@/data/content'
 
-withDefaults(defineProps<{ size?: number }>(), { size: 36 })
+withDefaults(defineProps<{ size?: number }>(), { size: 40 })
 
 const iconUrl = `${import.meta.env.BASE_URL}favicon.svg`
 </script>
@@ -18,16 +18,13 @@ const iconUrl = `${import.meta.env.BASE_URL}favicon.svg`
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  color: var(--on-surface);
+  font: 500 22px/28px var(--font-brand);
+  letter-spacing: 0;
 }
 
 .app-logo img {
-  border-radius: 28%;
-  box-shadow: 0 4px 18px rgba(0, 87, 90, 0.55);
-}
-
-.app-logo__name {
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  border-radius: 22%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 }
 </style>
